@@ -1,0 +1,51 @@
+{
+  "name": "node-red-contrib-ibm-maximo-rest-api",
+  "version": "0.2.0",
+  "description": "Maximo REST Api node for Node-RED, based on IBM-Maximo-Oslc-Api",
+  "keywords": [
+    "node-red",
+    "ibm",
+    "maximo"
+  ],
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harikrishnagit/node-red-contrib-ibm-maximo-oslc-api.git"
+  },
+  "author": "Gabriel Jesus",
+  "maintainers": [
+    {
+      "name": "Hari Narasimhamurthy",
+      "email": "harikrishna@us.ibm.com"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Hari Narasimhamurthy",
+      "email": "harikrishna@us.ibm.com"
+    }
+  ],
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/gabrieljesus/node-red-contrib-ibm-maximo-oslc-api/issues"
+  },
+  "engines": {
+    "node": ">=6.11.1"
+  },
+  "homepage": "https://github.com/harikrishnagit/node-red-contrib-ibm-maximo-oslc-api#readme",
+  "dependencies": {
+    "mustache": "^2.3.0",
+    "node-red": "^0.17.5",
+    "node-red-contrib-ibm-maximo-oslc-api": "file:node-red-contrib-ibm-maximo-oslc-api-0.1.4.tgz",
+    "request": "^2.81.0"
+  },
+  "node-red": {
+    "nodes": {
+      "maximoConnection": "IBM-Maximo-Oslc-Api/maximoConnection.js",
+      "retrieve": "IBM-Maximo-Oslc-Api/retrieve.js",
+      "create": "IBM-Maximo-Oslc-Api/create.js",
+      "update": "IBM-Maximo-Oslc-Api/update.js",
+      "delete": "IBM-Maximo-Oslc-Api/delete.js"
+    }
+  }
+}

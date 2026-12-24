@@ -1,0 +1,30 @@
+{
+  "name": "comp.maximo.common.npm-maximo-calls",
+  "version": "1.0.29",
+  "description": "NPM Dependancy to make calls to the Maximo Api",
+  "main": "dist/MaximoCalls.js",
+  "types": "dist/MaximoCalls.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gentex.visualstudio.com/IT/IT%20Developers/_git/comp.maximo.common.npm-maximo-calls"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^10.1.1",
+    "typescript": "^2.5.3",
+    "typings": "2.1.1",
+    "@angular/common": "^6.0.2",
+    "@angular/core": "^6.0.2",
+    "rxjs": "^6.0.0",
+    "zone.js": "^0.8.26"
+  },
+  "dependencies": {}
+}

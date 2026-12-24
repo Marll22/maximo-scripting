@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<product>
+  <name>bpaaa_prod1</name>
+  <description></description>
+  <version>
+    <major>1</major>
+    <minor>0</minor>
+    <modlevel>0</modlevel>
+    <patch>0</patch>
+    <build>{{build_number}}</build>
+  </version>
+  <dbmaxvarname>bpaaa_prod1</dbmaxvarname>
+  <dbscripts>bpaaa_prod1</dbscripts>
+  <dbversion>{{dbversion}}</dbversion>
+  <checklicense></checklicense>
+  <lastdbversion>V1000-00</lastdbversion>
+  <extensions>
+    <!-- place object extensions here -->
+  </extensions>
+</product>

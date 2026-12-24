@@ -1,0 +1,31 @@
+{
+  "name": "mas-manage-docs-mcp",
+  "version": "1.0.1",
+  "description": "MCP server for IBM Maximo Manage documentation — enterprise asset management application covering work orders, assets, inventory, purchasing, preventive maintenance, service requests, labor, reporting, and integration framework (SSLPL8_cd).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mas-manage-docs-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.15.0",
+    "jsdom": "^26.1.0",
+    "turndown": "^7.2.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/turndown": "^5.0.5",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "mas-core-docs-mcp",
+  "version": "1.0.2",
+  "description": "MCP server for IBM Maximo Application Suite (Core) documentation — platform-level topics including installation, upgrade, administration, licensing, AppPoints, backup/DR, security, and OpenShift configuration. Corresponds to the 'IBM Maximo Application Suite - component' doc set (SSRHPA_cd).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mas-core-docs-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.15.0",
+    "jsdom": "^26.1.0",
+    "turndown": "^7.2.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/turndown": "^5.0.5",
+    "typescript": "^5.7.0"
+  }
+}
