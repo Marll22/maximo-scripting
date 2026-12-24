@@ -1,0 +1,21 @@
+{
+	"maximoRetrieve": {
+		"label": {
+			"name": "Name",
+			"maximo_connection": "Maximo Connection",
+			"resource": "Maximo Resource",
+			"resourceType": "Resource Type",
+			"select": "Select",
+			"where": "Where",
+			"pageSize": "Page Size",
+			"orderBy": "Order By",
+			"searchAttributes": "Search Attributes",
+			"searchTerms": "Search Terms",
+			"pageNumber": "Page Number",
+			"addSchema": "Add Schema?",
+			"collectionCount": "Collection Count?",
+			"respFormat": "Response Format",
+			"hint": "Retrieve information from IBM Maximo"
+		}
+	}
+}

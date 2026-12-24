@@ -1,0 +1,11 @@
+{
+	"maximoCreate": {
+		"label": {
+			"name": "Name",
+			"maximo_connection": "Maximo Connection",
+			"resource": "Maximo Resource",
+			"body": "Body",
+			"hint": "Create information on IBM Maximo"
+		}
+	}
+}
