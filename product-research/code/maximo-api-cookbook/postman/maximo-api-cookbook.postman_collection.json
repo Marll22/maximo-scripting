@@ -1,0 +1,229 @@
+{
+  "info": {
+    "name": "Maximo API Cookbook",
+    "description": "Recipes for the IBM Maximo REST/JSON API (Manage on MAS). Set baseUrl in the collection variables. Each request sends an apikey header read from {{apikey}}: keep the real key in a Postman environment, never in this file. Requests are added as each recipe is tested.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://<workspace>.manage.<instance>.<domain>/maximo" },
+    { "key": "siteid", "value": "BEDFORD" },
+    { "key": "assetnum", "value": "11430" },
+    { "key": "woHref", "value": "" },
+    { "key": "nextPage", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 Who am I",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{apikey}}", "type": "text" }
+        ],
+        "url": "{{baseUrl}}/api/whoami"
+      }
+    },
+    {
+      "name": "02 Query work orders",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{apikey}}", "type": "text" }
+        ],
+        "url": "{{baseUrl}}/api/os/mxapiwodetail?lean=1&oslc.select=wonum,description,status,assetnum,reportdate&oslc.where=siteid=\"{{siteid}}\" and status=\"WAPPR\"&oslc.orderBy=-reportdate&oslc.pageSize=20"
+      }
+    },
+    {
+      "name": "03a Create work order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Saves the new work order's URL in woHref for 03b and 03c.",
+              "// Keeps your baseUrl host and takes only the path from Maximo's href,",
+              "// because the href's host can differ from the one you called.",
+              "pm.collectionVariables.unset('woHref');",
+              "if (pm.response.code !== 201) {",
+              "  console.log('03a: create failed (' + pm.response.code + '), woHref cleared');",
+              "  return;",
+              "}",
+              "let href = pm.response.headers.get('Location');",
+              "try { const body = pm.response.json(); if (body && body.href) { href = body.href; } } catch (e) { /* empty body: use Location */ }",
+              "if (!href) { console.log('03a: no href or Location in the response'); return; }",
+              "const path = href.substring(href.indexOf('/maximo/') + '/maximo'.length);",
+              "pm.collectionVariables.set('woHref', pm.collectionVariables.get('baseUrl') + path);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{apikey}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "properties", "value": "wonum,status,href", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"siteid\": \"{{siteid}}\",\n  \"description\": \"Inspect pump vibration\",\n  \"assetnum\": \"{{assetnum}}\",\n  \"worktype\": \"CM\"\n}"
+        },
+        "url": "{{baseUrl}}/api/os/mxapiwodetail?lean=1"
+      }
+    },
+    {
+      "name": "03b Update work order",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get('woHref')) { throw new Error('woHref is empty: run 03a Create work order first.'); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{apikey}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "x-method-override", "value": "PATCH", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Inspect pump vibration and alignment\",\n  \"wopriority\": 2\n}"
+        },
+        "url": "{{woHref}}?lean=1"
+      }
+    },
+    {
+      "name": "03c Approve work order",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get('woHref')) { throw new Error('woHref is empty: run 03a Create work order first.'); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{apikey}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "x-method-override", "value": "PATCH", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"APPR\",\n  \"memo\": \"Approved through the API\"\n}"
+        },
+        "url": "{{woHref}}?lean=1&action=wsmethod:changeStatus"
+      }
+    },
+    {
+      "name": "04a Bulk create assets",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// The call returns 200 even when records fail: list each record's own status.",
+              "if (pm.response.code !== 200) { console.log('04a: bulk call failed (' + pm.response.code + ')'); return; }",
+              "pm.response.json().forEach(function (entry, i) {",
+              "  const status = entry._responsemeta && entry._responsemeta.status;",
+              "  const err = entry._responsedata && entry._responsedata.Error;",
+              "  console.log('04a record ' + (i + 1) + ': ' + status + (err ? ' ' + err.message : ''));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{apikey}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "x-method-override", "value": "BULK", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  { \"assetnum\": \"API-001\",\n    \"siteid\": \"{{siteid}}\",\n    \"description\": \"Test pump 1\"\n  },\n  { \"assetnum\": \"API-002\",\n    \"siteid\": \"{{siteid}}\",\n    \"description\": \"Test pump 2\"\n  },\n  { \"assetnum\": \"API-003\",\n    \"siteid\": \"{{siteid}}\",\n    \"description\": \"Test pump 3\"\n  }\n]"
+        },
+        "url": "{{baseUrl}}/api/os/mxapiasset?lean=1"
+      }
+    },
+    {
+      "name": "04b Page through assets",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Saves the next page's URL in nextPage for 04c, keeping your baseUrl host.",
+              "pm.collectionVariables.unset('nextPage');",
+              "if (pm.response.code !== 200) { console.log('04b: query failed (' + pm.response.code + ')'); return; }",
+              "const info = pm.response.json().responseInfo || {};",
+              "console.log('04b: page ' + info.pagenum + ' of ' + info.totalPages + ' (' + info.totalCount + ' records)');",
+              "if (!info.nextPage) { console.log('04b: no next page'); return; }",
+              "const href = info.nextPage.href;",
+              "const path = href.substring(href.indexOf('/maximo/') + '/maximo'.length);",
+              "pm.collectionVariables.set('nextPage', pm.collectionVariables.get('baseUrl') + path);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{apikey}}", "type": "text" }
+        ],
+        "url": "{{baseUrl}}/api/os/mxapiasset?lean=1&oslc.select=assetnum,description,status&oslc.where=siteid=\"{{siteid}}\"&oslc.orderBy=%2Bassetnum&oslc.pageSize=100&collectioncount=1"
+      }
+    },
+    {
+      "name": "04c Next page",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get('nextPage')) { throw new Error('nextPage is empty: run 04b Page through assets first, or you are on the last page.'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Moves nextPage on, so sending 04c again reads the following page.",
+              "pm.collectionVariables.unset('nextPage');",
+              "if (pm.response.code !== 200) { console.log('04c: query failed (' + pm.response.code + ')'); return; }",
+              "const info = pm.response.json().responseInfo || {};",
+              "console.log('04c: page ' + info.pagenum + ' of ' + info.totalPages);",
+              "if (!info.nextPage) { console.log('04c: that was the last page'); return; }",
+              "const href = info.nextPage.href;",
+              "const path = href.substring(href.indexOf('/maximo/') + '/maximo'.length);",
+              "pm.collectionVariables.set('nextPage', pm.collectionVariables.get('baseUrl') + path);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{apikey}}", "type": "text" }
+        ],
+        "url": "{{nextPage}}"
+      }
+    }
+  ]
+}

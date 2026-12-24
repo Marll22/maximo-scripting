@@ -1,0 +1,63 @@
+{
+  "name": "@soumyaprasadrana/maximo-mcp-server",
+  "version": "2.1.1",
+  "description": "Enterprise MCP server for IBM Maximo with metadata-aware query building and staged working set operations.",
+  "main": "dist/server/index.js",
+  "bin": {
+    "maximo-mcp-server": "cli.js"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soumyaprasadrana/maximo-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/soumyaprasadrana/maximo-mcp-server/issues"
+  },
+  "homepage": "https://github.com/soumyaprasadrana/maximo-mcp-server/tree/main",
+  "private": false,
+  "type": "module",
+  "files": [
+    "dist",
+    "cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "maximo",
+    "ibm-maximo",
+    "oslc",
+    "agent",
+    "enterprise"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "@soumyaprasadrana/lean-normalizer": "^1.0.0",
+    "better-sqlite3": "^12.5.0",
+    "chalk": "^5.6.2",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "iconv-lite": "^0.7.1",
+    "mammoth": "^1.11.0",
+    "node-cron": "^4.2.1",
+    "pdf-parse": "^1.1.4",
+    "undici": "^8.9.0",
+    "uuid": "^13.0.0",
+    "xml2js": "^0.6.2",
+    "zod": "^4.1.13"
+  },
+  "scripts": {
+    "start": "node dist/server/index.js"
+  },
+  "mcp:server": "dist/server/index.js",
+  "author": "Soumya Prasad Rana",
+  "publishConfig": {
+    "access": "public"
+  }
+}
